@@ -87,7 +87,9 @@ class HostManager:
                     self.close_host_process(address, "Server did not respond")
             return
 
-        thread = threading.Thread(target=get,)
+        thread = threading.Thread(
+            target=get,
+        )
         thread.start()
         if pbar is not None:
             pbar.update_absolute(0, total=100)
@@ -115,10 +117,14 @@ class HostManager:
             try:
                 results[0] = requests.post(f"{address}/{endpoint}", json=data)
             except Exception:
-                self.close_host_process(address, "Server did not respond", with_assert="Server did not respond.\nCheck console for details.")
+                self.close_host_process(
+                    address, "Server did not respond", with_assert="Server did not respond.\nCheck console for details."
+                )
                 return None
 
-        thread = threading.Thread(target=post,)
+        thread = threading.Thread(
+            target=post,
+        )
         thread.start()
         if pbar is not None:
             pbar.update_absolute(0, total=100)
@@ -139,11 +145,11 @@ class HostManager:
             current_process = current_config.get("process")
             last_config = current_config.get("last_config")
 
-            if closed == False and (current_process is None or last_config is None):
+            if closed is False and (current_process is None or last_config is None):
                 self.close_host_process(port, "Invalid host configuration")
                 closed = True
 
-            if closed == False:
+            if closed is False:
                 for k, v in last_config.items():
                     if k not in config:
                         self.close_host_process(port, "Updated configuration")
@@ -159,7 +165,7 @@ class HostManager:
                         closed = True
                         break
 
-            if closed == True:
+            if closed is True:
                 self.log("⌛ Host was closed - delaying launch for 5 seconds...")
                 time.sleep(5)
                 self.log("ℹ️ Continuing with host launch")
@@ -202,10 +208,8 @@ class HostManager:
                 f"--master-port={config['master_port']}",
             ]
             if len(config["cuda_visible_devices"]) > 0:
-                self.log(f"ℹ️ Visible CUDA devices: {config["cuda_visible_devices"]}")
-                cmd += [
-                    f"--nproc_per_node={len(config['cuda_visible_devices'].split(','))}"
-                ]
+                self.log(f"ℹ️ Visible CUDA devices: {config['cuda_visible_devices']}")
+                cmd += [f"--nproc_per_node={len(config['cuda_visible_devices'].split(','))}"]
             else:
                 self.log(f"ℹ️ Number of CUDA devices: {torch.cuda.device_count()}")
                 cmd += [f"--nproc_per_node={torch.cuda.device_count()}"]
@@ -244,7 +248,11 @@ class HostManager:
                 pbar.update_absolute(int(current / timeout * 100), total=100)
             current += 1
             if current >= timeout:
-                self.close_host_process(port, "Timed out", with_assert=f"Failed to launch host within {str(timeout)} seconds.\nCheck console for details.")
+                self.close_host_process(
+                    port,
+                    "Timed out",
+                    with_assert=f"Failed to launch host within {str(timeout)} seconds.\nCheck console for details.",
+                )
 
         return f"{LOCAL_HOST}{port}"
 
@@ -280,7 +288,13 @@ class HostManager:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
             )
-            threading.Thread(target=close, args=(port, process,), ).start()
+            threading.Thread(
+                target=close,
+                args=(
+                    port,
+                    process,
+                ),
+            ).start()
         assert with_assert is None, with_assert
         return
 
@@ -295,17 +309,25 @@ class HostManager:
         except requests.exceptions.ConnectionError:
             self.close_host_process(port, "Connection error", with_assert="Connection error.\nCheck console for details.")
         except Exception:
-            self.close_host_process(port, "Exception occurred while connecting", with_assert="Exception occurred while connecting.\nCheck console for details.")
+            self.close_host_process(
+                port,
+                "Exception occurred while connecting",
+                with_assert="Exception occurred while connecting.\nCheck console for details.",
+            )
 
         try:
             assert response is not None and response.json() is not None, "No response from host.\nCheck console for details."
             response_data = response.json()
             output_image_b64 = response_data.get("output")
             output_latent_b64 = response_data.get("latent")
-            assert (output_image_b64 is not None or output_latent_b64 is not None), response_data.get("message")
+            assert output_image_b64 is not None or output_latent_b64 is not None, response_data.get("message")
             if output_latent_b64 is not None:
                 return output_image_b64, output_latent_b64
             else:
                 return output_image_b64
         except Exception as e:
-            self.close_host_process(port, "Unknown error", with_assert=f"An error occurred while generating image.\nCheck console for details.\n\n{str(e)}")
+            self.close_host_process(
+                port,
+                "Unknown error",
+                with_assert=f"An error occurred while generating image.\nCheck console for details.\n\n{str(e)}",
+            )

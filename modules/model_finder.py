@@ -2,9 +2,7 @@ import os
 
 
 def getModelFilesInFolder(folder_in, blacklist_folders=[]):
-    return __get_files_in_folder(
-        folder_in, ["safetensors", "sft"], blacklist_folders
-    )
+    return __get_files_in_folder(folder_in, ["safetensors", "sft"], blacklist_folders)
 
 
 def getModelFilesInFolderUnsafe(folder_in, blacklist_folders=[]):

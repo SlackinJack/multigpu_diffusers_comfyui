@@ -4,7 +4,7 @@ import torch
 from comfy.utils import ProgressBar
 
 from ...multigpu_diffusers.modules.utils import (
-    convert_b64_to_nhwc_tensor,
+    # convert_b64_to_nhwc_tensor,
     decode_b64_and_unpickle,
     convert_image_to_hwc_tensor,
 )
@@ -74,14 +74,27 @@ class DiffusersSampler:
 
         pbar = ProgressBar(100)
         response = get_current_manager().get_result(host, data, pbar=pbar)
+
         assert response is not None, NO_MEDIA_GENERATED
-        image_out, latent_out = response
+        images_out, latent_out = response
+        image_tensors = []
+        for i in decode_b64_and_unpickle(images_out):
+            image_tensors.append(convert_image_to_hwc_tensor(i))
+        get_current_manager().log(MULTI_SUCCESS_MESSAGE)
+        return (
+            host,
+            torch.stack(tuple(image_tensors)),  # HWC -> NHWC
+            {"samples": decode_b64_and_unpickle(latent_out)},
+        )
+        """
+        assert response is not None, NO_MEDIA_GENERATED
+        images_out, latent_out = response
         get_current_manager().log(IMAGE_SUCCESS_MESSAGE)
         return (
             host,
-            convert_b64_to_nhwc_tensor(image_out),
+            convert_b64_to_nhwc_tensor(images_out),
             {"samples": decode_b64_and_unpickle(latent_out)},
-        )
+        )"""
 
 
 NODE_CLASS_MAPPINGS.update({"DiffusersSampler": DiffusersSampler})
@@ -144,11 +157,9 @@ class DiffusersSamplerVideo:
         get_current_manager().log(MULTI_SUCCESS_MESSAGE)
         return (
             host,
-            torch.stack(tuple(tensors)),
-        )  # HWC -> NHWC
+            torch.stack(tuple(tensors)),  # HWC -> NHWC
+        )
 
 
 NODE_CLASS_MAPPINGS.update({"DiffusersSamplerVideo": DiffusersSamplerVideo})
-NODE_DISPLAY_NAME_MAPPINGS.update(
-    {"DiffusersSamplerVideo": "Video Sampler (Diffusers)"}
-)
+NODE_DISPLAY_NAME_MAPPINGS.update({"DiffusersSamplerVideo": "Video Sampler (Diffusers)"})
