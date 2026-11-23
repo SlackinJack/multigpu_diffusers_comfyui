@@ -12,7 +12,6 @@ from ..data_types import (
     PARAM,
     HOST,
     CATEGORY_HOST,
-    BACKEND_CONFIG,
     QUANT_CONFIG,
     DTYPE,
     MODEL,
@@ -150,7 +149,11 @@ class ApplyPipeline:
         response = hm.post_to_address(host, "apply", kwargs, pbar=pbar)
 
         if response is None or response.status_code != 200:
-            hm.close_host_process(host, "Failed to initialize pipeline", with_assert="Failed to initialize pipeline.\n\nCheck console for details.")
+            hm.close_host_process(
+                host,
+                "Failed to initialize pipeline",
+                with_assert="Failed to initialize pipeline.\n\nCheck console for details.",
+            )
         return (host,)
 
 
@@ -183,9 +186,12 @@ class SleepHost:
     def run(self, host, time, obj):
         pbar = ProgressBar(100)
         data = {"sleep": True, "time": time}
-        response = hm.post_to_address(host, "sleep", data, pbar=pbar)
         # TODO: maybe do something with response
-        return (host, obj,)
+        response = hm.post_to_address(host, "sleep", data, pbar=pbar)
+        return (
+            host,
+            obj,
+        )
 
 
 NODE_CLASS_MAPPINGS.update({"SleepHost": SleepHost})
@@ -208,9 +214,12 @@ class OffloadPipeline:
 
     def run(self, host, obj):
         pbar = ProgressBar(100)
-        response = hm.get_from_address(host, "offload", pbar=pbar)
         # TODO: maybe do something with response
-        return (host, obj,)
+        response = hm.get_from_address(host, "offload", pbar=pbar)
+        return (
+            host,
+            obj,
+        )
 
 
 NODE_CLASS_MAPPINGS.update({"OffloadPipeline": OffloadPipeline})

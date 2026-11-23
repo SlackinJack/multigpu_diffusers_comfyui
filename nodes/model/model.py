@@ -197,3 +197,25 @@ class UnsafeModelSelector:
 
 NODE_CLASS_MAPPINGS.update({"UnsafeModelSelector": UnsafeModelSelector})
 NODE_DISPLAY_NAME_MAPPINGS.update({"UnsafeModelSelector": "Model (Unsafe)"})
+
+
+class IPAdapterSelector:
+    @classmethod
+    def INPUT_TYPES(s):
+        return {
+            "required": {
+                "ipadapter_path": UNSAFE_MODELS,
+            }
+        }
+
+    RETURN_TYPES = MODEL
+    FUNCTION = "run"
+    CATEGORY = CATEGORY_MODEL
+
+    def run(self, **kwargs):
+        kwargs["ipadapter_path"] = os.path.join(get_models_dir(), kwargs["ipadapter_path"])
+        return ({"ipadapter": kwargs},)
+
+
+NODE_CLASS_MAPPINGS.update({"IPAdapterSelector": IPAdapterSelector})
+NODE_DISPLAY_NAME_MAPPINGS.update({"IPAdapterSelector": "IP Adapter"})

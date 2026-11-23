@@ -86,15 +86,6 @@ class DiffusersSampler:
             torch.stack(tuple(image_tensors)),  # HWC -> NHWC
             {"samples": decode_b64_and_unpickle(latent_out)},
         )
-        """
-        assert response is not None, NO_MEDIA_GENERATED
-        images_out, latent_out = response
-        get_current_manager().log(IMAGE_SUCCESS_MESSAGE)
-        return (
-            host,
-            convert_b64_to_nhwc_tensor(images_out),
-            {"samples": decode_b64_and_unpickle(latent_out)},
-        )"""
 
 
 NODE_CLASS_MAPPINGS.update({"DiffusersSampler": DiffusersSampler})

@@ -26,6 +26,10 @@ class HostManager:
         #        "pipeline": pipeline,
         #    }
         # }
+
+        # silence http requests:
+        logging.getLogger("urllib3.connectionpool").setLevel(logging.WARNING)
+
         logger = logging.getLogger(name="manager")
         logger.setLevel(logging.INFO)
         if logger.hasHandlers():

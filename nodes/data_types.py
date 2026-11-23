@@ -96,7 +96,7 @@ DEVICE_MAP = (
     {"default": "none"},
 )
 MODEL_TARGETS = (
-    ["transformer", "text_encoder", "text_encoder_2", "text_encoder_3", "vae", "controlnet"],
+    ["transformer", "text_encoder", "text_encoder_2", "text_encoder_3", "vae", "controlnet", "image_encoder"],
     {"default": "transformer"},
 )
 
@@ -196,9 +196,9 @@ def get_models_dir():
 
 
 def handle_parameter(key, value):
-    if key in ["latent", "latents"]:
+    if key in ["latents"]:
         return (key, pickle_and_encode_b64(value["samples"]))
-    elif key in ["image", "images", "control_image", "ip_image"]:
+    elif key in ["image", "control_image", "ip_adapter_image"]:
         if hasattr(value, "squeeze"):
             return (key, convert_tensor_to_b64(value.squeeze(0)))
         else:
