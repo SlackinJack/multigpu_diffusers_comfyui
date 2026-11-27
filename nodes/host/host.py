@@ -167,14 +167,6 @@ class SleepHost:
         return {
             "required": {
                 "host": HOST,
-                "time": (
-                    "INT",
-                    {
-                        "min": 0,
-                        "max": INT_MAX,
-                        "step": 1,
-                    },
-                ),
                 "obj": ("*",),
             }
         }
@@ -183,9 +175,9 @@ class SleepHost:
     FUNCTION = "run"
     CATEGORY = CATEGORY_HOST
 
-    def run(self, host, time, obj):
+    def run(self, host, obj):
         pbar = ProgressBar(100)
-        data = {"sleep": True, "time": time}
+        data = {"sleep": True}
         # TODO: maybe do something with response
         response = hm.post_to_address(host, "sleep", data, pbar=pbar)
         return (

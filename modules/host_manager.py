@@ -21,9 +21,9 @@ class HostManager:
         self.configs = {}
         # {
         #    "port": {
-        #        "process": process,
-        #        "last_config": last_config,
-        #        "pipeline": pipeline,
+        #        "process": subprocess,
+        #        "last_config": host_config,
+        #        "pipeline": applied_pipeline,
         #    }
         # }
 
