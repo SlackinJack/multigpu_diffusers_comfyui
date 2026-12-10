@@ -21,6 +21,8 @@ def getModelSubfoldersInFolder(folder_in, blacklist_folders=[]):
     return __get_folders_in_folder(folder_in, blacklist_folders)
 
 
+# NOTE: AI USE DISCLOSURE:
+# AI was used to generate parts of this function
 def __get_files_in_folder(folder_in, file_exts, blacklist_folders):
     out = []
     for root, dirs, files in os.walk(folder_in, followlinks=True):
@@ -31,6 +33,8 @@ def __get_files_in_folder(folder_in, file_exts, blacklist_folders):
     return out
 
 
+# NOTE: AI USE DISCLOSURE:
+# AI was used to generate parts this function
 def __get_folders_in_folder(folder_in, blacklist_folders):
     out = []
     if os.path.isdir(folder_in):

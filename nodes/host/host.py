@@ -50,6 +50,7 @@ class CreateHost:
                         "multiline": False,
                     },
                 ),
+                "logging_level": LOGGING_LEVEL,
                 "s33d": SEED,
             },
             "optional": {
@@ -111,7 +112,6 @@ class ApplyPipeline:
                 "enable_attention_slicing": BOOLEAN_FALSE,
                 "xformers_efficient": BOOLEAN_FALSE,
                 "sd_fuse_qkv_projections": BOOLEAN_FALSE,
-                "logging_level": LOGGING_LEVEL,
             },
             "optional": {
                 "lora": LORA,

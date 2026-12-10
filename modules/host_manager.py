@@ -143,6 +143,7 @@ class HostManager:
         if pbar is not None:
             pbar.update_absolute(0, total=100)
         port = str(config.get("port"))
+        logging_level = str(config.get("logging_level"))
         current_config = self.configs.get(str(port))
         if current_config is not None:
             closed = False
@@ -223,6 +224,7 @@ class HostManager:
         cmd += [
             f"{get_node_dir()}/multigpu_diffusers/host_{backend_name}.py",
             f"--port={port}",
+            f"--logging_level={logging_level}",
         ]
 
         cmd_string = ""

@@ -24,8 +24,8 @@ ComfyUI nodes to run [multigpu_diffusers](https://github.com/SlackinJack/multigp
 - If you run into issues, you can manually curl to the hosts (e.g., `curl localhost:{port}/close` to manually shut down the host).
 
 
-## Known Issues:
-- Issues will be listed here.
+## AI Use Disclosures:
+- Sections of this project where AI was used, whether in part or in full, will be clearly marked.
 
 
 ## Test Environment:

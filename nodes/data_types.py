@@ -196,6 +196,9 @@ def get_models_dir():
 
 
 def handle_parameter(key, value):
+    if isinstance(value, float):
+        value = round(value, 5)
+
     if key in ["latents"]:
         return (key, pickle_and_encode_b64(value["samples"]))
     elif key in ["image", "control_image", "ip_adapter_image"]:
