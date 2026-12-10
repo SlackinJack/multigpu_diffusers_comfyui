@@ -24,15 +24,32 @@ class TorchConfig:
     def INPUT_TYPES(s):
         return {
             "required": {
-                "torch_cache_limit": ("INT", {"default": 16, "min": 0}),
-                "torch_accumlated_cache_limit": (
+                "cache_limit": ("INT", {"default": 16, "min": 0}),
+                "accumlated_cache_limit": (
                     "INT",
                     {
                         "default": 128,
                         "min": 0,
                     },
                 ),
-                "torch_capture_scalar": BOOLEAN_FALSE,
+                "capture_scalar": BOOLEAN_FALSE,
+                "sdp_kernel_enable_flash": BOOLEAN_TRUE,
+                "sdp_kernel_enable_math": BOOLEAN_TRUE,
+                "sdp_kernel_enable_mem_efficient": BOOLEAN_TRUE,
+                "sdp_kernel_enable_cudnn": BOOLEAN_TRUE,
+                "conv_1x1_as_mm": BOOLEAN_TRUE,
+                "coordinate_descent_tuning": BOOLEAN_TRUE,
+                "epilogue_fusion": BOOLEAN_FALSE,
+                "coordinate_descent_check_all_directions": BOOLEAN_TRUE,
+                "force_fuse_int_mm_with_mul": BOOLEAN_TRUE,
+                "use_mixed_mm": BOOLEAN_TRUE,
+                "cudnn_benchmark": BOOLEAN_TRUE,
+                "float32_matmul_precision": (["highest", "high", "medium"], {"default": "high"}),
+                # NOTE: the following may be problematic:
+                "use_deterministic_algorithms": BOOLEAN_FALSE,  # True if issues
+                "allow_fp16_reduced_precision_reduction": BOOLEAN_TRUE,  # False if issues
+                "allow_bf16_reduced_precision_reduction": BOOLEAN_TRUE,  # False if issues
+                "allow_fp16_bf16_reduction_math_sdp": BOOLEAN_TRUE,  # False if issues
             }
         }
 
@@ -194,9 +211,7 @@ class AttentionBackendConfig:
 
 
 NODE_CLASS_MAPPINGS.update({"AttentionBackendConfig": AttentionBackendConfig})
-NODE_DISPLAY_NAME_MAPPINGS.update(
-    {"AttentionBackendConfig": "Attention Backend"}
-)
+NODE_DISPLAY_NAME_MAPPINGS.update({"AttentionBackendConfig": "Attention Backend"})
 
 
 class DeepCacheConfig:
