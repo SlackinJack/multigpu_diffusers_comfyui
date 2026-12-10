@@ -3,7 +3,8 @@ from .__registry__ import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 import math
 import torch
 
-
+# NOTE: AI USE DISCLOSURE:
+# This node was AI generated
 class ImageSplitToBatch:
     @classmethod
     def INPUT_TYPES(cls):
